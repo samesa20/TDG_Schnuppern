@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Meine Tour</title>
+  </head>
+  <body>
+    <h1>Tour de Gwärb</h1>
+
+    <label for="" style="display: block">Beruf</label>
+    <input type="text"/>
+
+    
+    <select name="" id="companySelect">
+      <option value="">-- Bitte auswählen --</option>
+    </select>
+    <br> <br>
+
+    <table id="companyTable">
+      <thread>
+        <tr>
+        <th>Id</th>
+        <th>OrganisationId</th>
+        <th>CompanyName</th>
+        <th>LogoDocumentId</th>
+        <th>Description</th>
+        <th>Website</th>
+        <th>Employeescount</th>
+        <th>ApprenticesCount</th>
+        <th>ApprenticeshipsCount</th>
+        <th>Job</th>
+        </tr>
+      </thread>
+      <tbody></tbody>
+    </table>
+
+    <script>
+      const selectDate = [
+        {
+          "Branche": "Soziale Berufe",
+        },
+        {
+          "Branche": "Technische Berufe",
+        },
+        {
+          "Branche": "Handwerkliche Berufe",
+        },
+        {
+          "Branche": "Gastro Berufe",
+        },
+        {
+          "Branche": "Kaufmännishce Berufe",
+        },
+      ];
+
+      const tableData = [
+        {
+          "id": 14,
+          "OrganisationId": 1,
+          "CompanyName": "NETSTAL Maschinen AG",
+          "LogoDocumentld": 27,
+          "Description":
+            'Die Anfänge von Netstal gehen auf das Jahr 1857 zurück, als die Gründung der "Maschinenfabrik, Eisen- & Messinggiesserei Ulrich Rietmann & Cie" in Netstal (Schweiz) stattfand. Im Jahr 1945 verkaufte "die Netstal" ihre erste Spritzgiessmaschine und ein paar Jahre später begann der Bau des Werkes in Näfels, wo sich seit 1961 der Hauptsitz befindet. Das Unternehmen expandierte in den folgenden Jahrzehnten kontinuierlich und wurde mit zahlreichen Innovationen zum Technologie- und Leistungsführer im Spritzgiessmaschinenbau.',
+          "Website": "https://www.netstal.com",
+          "Employeescount": 400,
+          "ApprenticesCount": 33,
+          "ApprenticeshipsCount": 12,
+          "Job": "Automatiker/in EFZ",
+        },
+        {
+          "id": 2,
+          "OrganisationId": 1,
+          "CompanyName": "Gallati Optik & Akustik",
+          "LogoDocumentld": 27,
+          "Description": "Einfach gut Sehen und Verstehen",
+          "Website": "https://www.gallati.com",
+          "Employeescount": 3,
+          "ApprenticesCount": 0,
+          "ApprenticeshipsCount": 0,
+          "Job": "Augenoptiker/in EFZ",
+        },
+      ];
+
+      const select = document.querySelector("#companySelect");
+
+      selectDate.forEach((company) => {
+        const option = document.createElement("option");
+        option.textContent = company.Branche;
+        select.appendChild(option);
+      });
+
+
+      const tbody = document.querySelector("#companyTable tbody");
+
+      tableData.forEach(company => {
+        const row = document.createElement("tr");
+        Object.values(company).forEach(value => {
+          const cell = document.createElement("td");
+          cell.textContent = value !== null ? value : "-";
+          row.appendChild(cell);
+        });
+        tbody.appendChild(row);
+      });
+    </script>
+
+    <style>
+      table, th, td{
+        border: 1px solid black;
+        border-collapse: collapse;
+        text-align: center;
+      }
+    </style>
+
+* {
+  box-sizing: border-box;
+}
+
+#myInput {
+  background-image: url('/css/searchicon.png');
+  background-position: 10px 12px;
+  background-repeat: no-repeat;
+  width: 100%;
+  font-size: 16px;
+  padding: 12px 20px 12px 40px;
+  border: 1px solid #ddd;
+  margin-bottom: 12px;
+}
+
+#myUL {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
+
+#myUL li a {
+  border: 1px solid #ddd;
+  margin-top: -1px; /* Prevent double borders */
+  background-color: #f6f6f6;
+  padding: 12px;
+  text-decoration: none;
+  font-size: 18px;
+  color: black;
+  display: block
+}
+
+#myUL li a:hover:not(.header) {
+  background-color: #eee;
+}
+</style>
+</head>
+<body>
+
+<h2>My Phonebook</h2>
+
+<input type="text" id="myInput" onkeyup="myFunction()" placeholder="Search for names.." title="Type in a name">
+
+<ul id="myUL">
+  <li><a href="#">Adele</a></li>
+  <li><a href="#">Agnes</a></li>
+
+  <li><a href="#">Billy</a></li>
+  <li><a href="#">Bob</a></li>
+
+  <li><a href="#">Calvin</a></li>
+  <li><a href="#">Christina</a></li>
+  <li><a href="#">Cindy</a></li>
+</ul>
+
+<script>
+function myFunction() {
+    var input, filter, ul, li, a, i, txtValue;
+    input = document.getElementById("myInput");
+    filter = input.value.toUpperCase();
+    ul = document.getElementById("myUL");
+    li = ul.getElementsByTagName("li");
+    for (i = 0; i < li.length; i++) {
+        a = li[i].getElementsByTagName("a")[0];
+        txtValue = a.textContent || a.innerText;
+        if (txtValue.toUpperCase().indexOf(filter) > -1) {
+            li[i].style.display = "";
+        } else {
+            li[i].style.display = "none";
+        }
+    }
+}
+</script>
+  </body>
+</html>

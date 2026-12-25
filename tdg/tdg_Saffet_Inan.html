@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Tour de Gwärb_Saffet</title>
+    <style>
+      
+      body {
+        font-family: Georgia, 'Times New Roman', Times, serif, sans-serif;
+        background-color: #f3f3f3;
+        padding: 30px;
+      }
+      .suchbox {
+        display: flex;
+        gap: 10px;
+        background: #fff;
+        padding: 20px;
+        border: 1px solid #ccc;
+        max-width: 2000px !important;
+        border-radius: 25px;
+        margin-top: 10px;
+        height: 100px;
+        box-shadow:0 5px 7px #1e9a8e; 
+      }
+      .suchbox label {
+        font-weight: bold;
+        margin-bottom: 5px;
+        display: block;
+        color: #003f55;
+        margin-left: 100px;
+        height: 30px;
+      }
+      .suchbox input[type="text"],
+      .suchbox select {
+        padding: 10px;
+        width: 150px;
+        border: 3px solid #000;
+        border-right: none;
+        /* margin-left: 50px; */
+        border-radius: 25px;
+      }
+      .suchbox .input-group {
+        display: flex;
+        flex-direction: column;
+      }
+      .suchbox button {
+        background-color: #ccc;
+        border: 5px solid rgb(86, 141, 220);
+        color: white;
+        padding: 10px 20px;
+        margin-top: 24px;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-right: 100px !important;
+        height: 80px;
+      }
+      .suchbox button:hover {
+        background-color: #bbb;
+      }
+      .umkreis{
+        padding: 10px;
+        max-width: 50%;
+        width: 50px;
+        border: 3px solid #000;
+        height: 50px;
+        display: flex;
+        margin-top: 30px;
+        
+      }
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      background-color: #f3f3f3;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: center; /* Ortala */
+      align-items: center;
+      gap: 60px; /* Tüm elemanlar arasında eşit boşluk */
+      padding: 20px 40px;
+      background-color: #f3f3f3ff;
+      z-index: -5;
+      margin-top: -85px;
+    }
+
+    .nav-item {
+      font-size: 18px;
+      color: #5e9f98;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .nav-item.button {
+      background-color: #5e9f98;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 4px;
+      box-shadow: 0 5px 7px #1e9a8e;
+    }
+    .enust{
+      position: sticky;
+      top: 0;
+      background-color: #f3f3f3;
+      z-index: 1000;
+    }
+    .bild {
+      border-radius: 25px;
+      box-shadow:0 5px 7px #1e9a8e;
+      padding-top: 10px;
+    }
+      
+    </style>
+  </head>
+  <body>
+    <div class="enust" >
+      <img src="logo-gewerbe-glarusnord.gif" alt="" style="display: block;">
+      <img src="logo.png" alt="" style="width: 350px;">
+      <div class="navbar">
+        <div class="nav-item button" >
+          <i class="fas fa-map-marker-alt"></i>
+          Meine Tour planen
+        </div>
+    
+        <a href="#" class="nav-item">Teilnehmen</a>
+        <a href="#" class="nav-item">Über uns</a>
+        <a href="#" class="nav-item">Historie</a>
+      </div>
+    </div>
+      <div class="suchbox">
+        <div class="input-group">
+          <label for="beruf">Beruf</label>
+          <input type="text" id="searchInput" placeholder="Beruf eingeben" style="margin-left: 40px;"/>
+        </div>
+        <select name="" id="companySelect" style="height: 50px; margin-top: 28px;" >
+          <option value="">Branche</option>
+        </select>
+        <div class="input-group">
+          <label for="ort" style="margin-left: 600px;">Wo</label>
+        <select name="" id="" style="height: 50px; margin-bottom: 20px; margin-left: 550px;" >
+          <option value="">Glarus</option>
+          <option value="">Aargau</option>
+          <option value="">Appenzel Ausserhoden</option>
+          <option value="">Appenzel Innerhoden</option>
+          <option value="">Basel-Land</option>
+          <option value="">Basel-Stadt</option>
+          <option value="">Bern</option>
+          <option value="">Fribourg</option>
+          <option value="">Genève</option>
+          <option value="">Graubünden</option>
+          <option value="">Jura</option>
+          <option value="">Luzern</option>
+          <option value="">Neuchatel</option>
+          <option value="">Nidwalden</option>
+          <option value="">Obwalden</option>
+        </select>
+        </div>
+        <label for="options" style="margin-left: 20px;">Umkreis</label>
+        <select class="umkreis" name="options" style="margin-left: -90px;">
+          <option value="option1">2km</option>
+          <option value="option2">5km</option>
+          <option value="option3">10km</option>
+          <option value="option3">20km</option>
+        </select>
+      </div>
+
+      <div class="container">
+        <img src="Screenshot 2025-04-10 083051.png" alt=""class="bild" style="z-index: -1000;" width="100%">
+        <div class="text-box">
+          <div class="line">Tour de Gwärb - 14. März 2026</div>
+          <div class="line" id="time">09:00 - 13:00 Uhr</div>
+        </div>
+      </div>
+      
+      <style>
+        body {
+          margin: 0;
+          font-family: Arial, sans-serif;
+        }
+    
+        .container {
+          position: relative;
+          width: 100%;
+          height: 250px;
+          background-size: cover;
+          background-position: center;
+        }
+    
+        .text-box {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+        }
+    
+        .line {
+          background-color: white;
+          padding: 10px 20px;
+          margin-bottom: 5px;
+          font-size: 32px;
+          font-weight: bold;
+          color: #2b2b2b;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+          white-space: nowrap;
+        }
+        #time{
+          width: min-content;
+        }
+      </style>
+      
+      <div id="map" style="border-radius: 25px; margin-top: 100px; border: 3px solid #5e9f98;" ></div>
+      
+
+      <!-- prettier-ignore -->
+      <script>(g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})
+          ({key: "AIzaSyBw7re4f4UvORomgx_V6tOpZb9ydG7sf9U", v: "weekly"});
+
+          let map;
+
+  async function initMap() {
+    const { Map } = await google.maps.importLibrary("maps");
+
+    map = new Map(document.getElementById("map"), {
+      center: { lat: 47.042690, lng: 9.067510 },
+      zoom: 8,
+    });
+    const marker = new google.maps.Marker({
+      position: { lat:47.042690, lng: 9.067510},
+      map: map,
+      title: "Glarus"
+    });
+    
+    const contentString =
+      '<div id="content">' +
+      '<div id="siteNotice">' +
+      "</div>" +
+      '<h1 id="firstHeading" class="firstHeading">Uluru</h1>' +
+      '<div id="bodyContent">' +
+      "<p><b>Uluru</b>, also referred to as <b>Ayers Rock</b>, is a large " +
+      "sandstone rock formation in the southern part of the " +
+      "Northern Territory, central Australia. It lies 335&#160;km (208&#160;mi) " +
+      "south west of the nearest large town, Alice Springs; 450&#160;km " +
+      "(280&#160;mi) by road. Kata Tjuta and Uluru are the two major " +
+      "features of the Uluru - Kata Tjuta National Park. Uluru is " +
+      "sacred to the Pitjantjatjara and Yankunytjatjara, the " +
+      "Aboriginal people of the area. It has many springs, waterholes, " +
+      "rock caves and ancient paintings. Uluru is listed as a World " +
+      "Heritage Site.</p>" +
+      '<p>Attribution: Glarus, <a href="https://en.wikipedia.org/w/index.php?title=Uluru&oldid=297882194">' +
+      "https://en.wikipedia.org/w/index.php?title=Uluru</a> " +
+      "(last visited June 22, 2009).</p>" +
+      "</div>" +
+      "</div>";
+    const infowindow = new google.maps.InfoWindow({
+      content: contentString,
+      ariaLabel: "",
+    });
+    marker.addListener("click", () => {
+      infowindow.open({
+        anchor: marker,
+        map,
+      });
+    });
+  }
+
+
+
+  initMap();
+      </script>
+
+      <style>
+          #map {
+          height: 400px;
+          width: 100%;
+          }
+          
+      </style>
+      <h1>Teilnehmende Firmen</h1>
+      <br><br>
+    <div class="container">
+      <table id="companiesTable" style="font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;" >
+        <thead>
+          
+            <th>Id</th>
+            <th>Firmenname</th>
+            <th>Website</th>
+            <th>Mitarbeiter</th>
+            <th>Lernende</th>
+            <th>Lehrstellen</th>
+            <th>Beruf</th>
+            <th>Branche</th>
+            <th>Kanton</th>
+          
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+      
+      
+      
+    
+    <style>
+      table {
+      width: 100%;
+      font-family: sans-serif;
+    }
+
+    th, td {
+      padding: 10px;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #a5a5a5;
+      font-weight: bold;
+      text-align: left;
+      
+    }
+    tr:nth-child(even)  {
+      background-color: #f9f9f9;
+    }
+    tr:hover{
+     background-color: #89a6a3;
+     font-size: 17px;
+    }   
+  </style>
+
+  <script>
+        
+    
+
+
+        const selectData = [
+          { "Branche": "Soziale Berufe" },
+          { "Branche": "Gesundheitsberufe"},
+          { "Branche": "Technische Berufe" },
+          { "Branche": "Handwerkliche Berufe" },
+          { "Branche": "Gastronomieberufe" },
+          { "Branche": "Kaufmännische Berufe" },
+          { "Branche": "Industrielle Berufe"},
+          { "Branche": "Verkehr / Logistik / Transport"}
+        ];
+    
+        const tableData = [
+      {
+        "id": 14,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Automatiker/in EFZ",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 2,
+        "CompanyName": "Gallati Optik & Akustik",
+        "Website": "https://www.gallati.com",
+        "Employeescount": 3,
+        "ApprenticesCount": "-",
+        "ApprenticeshipsCount": "-",
+        "Job": "Augenoptiker/in EFZ",
+        "Branche":"Technishce Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 11,
+        "CompanyName": "F.Inglin AG",
+        "Website": "www.inglin-ag.ch",
+        "Employeescount": 20,
+        "ApprenticesCount": "-",
+        "ApprenticeshipsCount": 1,
+        "Job": "Ausbildung von Strassentransportfachmann/frau EFZ",
+        "Branche":"Verkehr / Logistik / Transport",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Automobilassist/in",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 21,
+        "CompanyName": "Freihof Garage AG",
+        "Website": "www.freihofgarage.ch",
+        "Employeescount": 24,
+        "ApprenticesCount": 6,
+        "ApprenticeshipsCount": 2,
+        "Job": "Automobil-Assistent",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 7,
+        "CompanyName": "Garage Tondo AG",
+        "Website": "https://tondoag.ch/",
+        "Employeescount": 28,
+        "ApprenticesCount": 6,
+        "ApprenticeshipsCount": 5,
+        "Job": "Automobil-Asistent/in EBA",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+    
+      {
+        "id": 16,
+        "CompanyName": "Manser GmbH",
+        "Website": "www.garage-manser.ch",
+        "Employeescount": 2,
+        "ApprenticesCount": 2,
+        "ApprenticeshipsCount": 2,
+        "Job": "Automobile-Aftersales",
+        "Branche":"Kaufmännische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 7,
+        "CompanyName": "Garage Tondo AG",
+        "Website": "https://tondoag.ch/",
+        "Employeescount": 28,
+        "ApprenticesCount": 6,
+        "ApprenticeshipsCount": 5,
+        "Job": "Automobil-Fachmann",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 7,
+        "CompanyName": "Garage Tondo AG",
+        "Website": "https://tondoag.ch/",
+        "Employeescount": 28,
+        "ApprenticesCount": 26,
+        "ApprenticeshipsCount": 5,
+        "Job": "Automobilfachmann/frau",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 21,
+        "CompanyName": "Freihof Garage AG",
+        "Website": "www.freihofgarage.ch",
+        "Employeescount": 24,
+        "ApprenticesCount": 26,
+        "ApprenticeshipsCount": 2,
+        "Job": "Automonilmechatroniker/in",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 16,
+        "CompanyName": "Manser GmbH",
+        "Website": "www.garage-manser.ch",
+        "Employeescount": 2,
+        "ApprenticesCount": 2,
+        "ApprenticeshipsCount": 2,
+        "Job": "Automobil-Fachmann/-frau EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 7,
+        "CompanyName": "Garage Tondo AG",
+        "Website": "https://tondoag.ch/",
+        "Employeescount": 28,
+        "ApprenticesCount": 6,
+        "ApprenticeshipsCount": 5,
+        "Job": "Automobil-Mechatroniker",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 21,
+        "CompanyName": "Freihof Garage AG",
+        "Website": "www.freihofgarage.ch",
+        "Employeescount": 24,
+        "ApprenticesCount": 26,
+        "ApprenticeshipsCount": 2,
+        "Job": "Automobilmachtroniker/in",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 21,
+        "CompanyName": "Freihof Garage AG",
+        "Website": "www.freihofgarage.ch",
+        "Employeescount": 24,
+        "ApprenticesCount": 26,
+        "ApprenticeshipsCount": 2,
+        "Job": "Automobilfachmann/frau",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 12,
+        "CompanyName": "Marty Ingenieure AG",
+        "Website": "www.marty-ing.ch",
+        "Employeescount": 27,
+        "ApprenticesCount": 5,
+        "ApprenticeshipsCount": 1,
+        "Job": "Bauingenieur ETH",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 12,
+        "CompanyName": "Marty Ingenieure AG",
+        "Website": "www.marty-ing.ch",
+        "Employeescount": 27,
+        "ApprenticesCount": 5,
+        "ApprenticeshipsCount": 1,
+        "Job": "Bauingenieur:in BSc FH",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 7,
+        "CompanyName": "Garge Tondo AG",
+        "Website": "https://tondoag.ch/",
+        "Employeescount": 28,
+        "ApprenticesCount": 6,
+        "ApprenticeshipsCount": 5,
+        "Job": "Carrosseriesoengler",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 20,
+        "CompanyName": "Läderach AG",
+        "Website": "https://laderach.com/eu-de/",
+        "Employeescount": 2500,
+        "ApprenticesCount": "-",
+        "ApprenticeshipsCount": "-",
+        "Job": "Confisseur/in EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 7,
+        "CompanyName": "Garage Tondo AG",
+        "Website": "https://tondoag.ch/",
+        "Employeescount": 28,
+        "ApprenticesCount": 6,
+        "ApprenticeshipsCount": 5,
+        "Job": "Detailhandelsfachmann",
+        "Branche":"Kaufmännishce Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 20,
+        "CompanyName": "Läderach AG",
+        "Website": "https://laderach.com/eu-de/",
+        "Employeescount": 2500,
+        "ApprenticesCount": "-",
+        "ApprenticeshipsCount": "-",
+        "Job": "Detailhandelsfachmann/-frau EFZ",
+        "Branche":"Kaufmännische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 12,
+        "CompanyName": "Marty Ingenieure AG",
+        "Website": "www.marty-ing.ch",
+        "Employeescount": 27,
+        "ApprenticesCount": 5,
+        "ApprenticeshipsCount": 1,
+        "Job": "Fachrichtung Ingenieurbau Techniker:in HF",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 4,
+        "CompanyName": "LEUPI BIKE GmbH",
+        "Website": "https://www.leupibike.ch/",
+        "Employeescount": 4,
+        "ApprenticesCount": 1,
+        "ApprenticeshipsCount": "-",
+        "Job": "Fahrradmechaniker7in EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 8,
+        "CompanyName": "H.Grünenfelder AG",
+        "Website": "https://garten-gruenenfleder.ch",
+        "Employeescount": 70,
+        "ApprenticesCount": 8,
+        "ApprenticeshipsCount": 3,
+        "Job": "Garten- und Lansschaftsbau",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 8,
+        "CompanyName": "H.Grünenfelder AG",
+        "Website": "https://garten-gruenenfleder.ch",
+        "Employeescount": 70,
+        "ApprenticesCount": 8,
+        "ApprenticeshipsCount": 3,
+        "Job": "Garten- und Lansschaftsbau Gärtner EBA",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 8,
+        "CompanyName": "H.Grünenfelder AG",
+        "Website": "https://garten-gruenenfleder.ch",
+        "Employeescount": 70,
+        "ApprenticesCount": 8,
+        "ApprenticeshipsCount": 3,
+        "Job": "Garten EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 17,
+        "CompanyName": "SWISS WERBETECHNIK Gmb",
+        "Website": "swiss-werbetechnik.ch",
+        "Employeescount": 5,
+        "ApprenticesCount": 1,
+        "ApprenticeshipsCount": "-",
+        "Job": "Gestalter/in Werbetechnik EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 18,
+        "CompanyName": "Logo Reklamen AG",
+        "Website": "logo-mollis.ch",
+        "Employeescount": 4,
+        "ApprenticesCount": "-",
+        "ApprenticeshipsCount": "-",
+        "Job": "Gestalter/in Werbetecnik EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "ICT_Fachfrau/-mann EFZ",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Informatiker/in-Fachrichtung Applikationsentwicklung EFZ",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Informaitker/in-Fachrichtung Plattformentwicklung EFZ",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 1,
+        "CompanyName": "gl it gmbh",
+        "Website": "https://www.gl-it.ch",
+        "Employeescount": 11,
+        "ApprenticesCount": 3,
+        "ApprenticeshipsCount": "-",
+        "Job": "Informatiker/in EFZ Applikationsentwicklung",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Kauffrau/-mann EFZ",
+        "Branche":"Kaufmännishce Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 6,
+        "CompanyName": "SKS Rehab AG",
+        "Website": "www.sks-rehab.com",
+        "Employeescount": 45,
+        "ApprenticesCount": 2,
+        "ApprenticeshipsCount": "-",
+        "Job": "Kaufmann/-frau EFZ",
+        "Branche":"Kaufmännische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 15,
+        "CompanyName": "Sportzentrum Kerenzerberg",
+        "Website": "www.szk.com",
+        "Employeescount": 60,
+        "ApprenticesCount": 5,
+        "ApprenticeshipsCount": 2,
+        "Job": "Koch/Köchin",
+        "Branche":"Gastronomieberufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Konstrukteur/in EFZ",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Kunststofftechnologe/in EFZ",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 25,
+        "CompanyName": "Landmaschinen Pfeiffer AG",
+        "Website": "www.pfeiffer-ag.ch",
+        "Employeescount": 11,
+        "ApprenticesCount": 3,
+        "ApprenticeshipsCount": "-",
+        "Job": "Landmaschinenmechaniker",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 20,
+        "CompanyName": "Läderach AG",
+        "Website": "https://laderach.com/eu-de/",
+        "Employeescount": 2500,
+        "ApprenticesCount": "-",
+        "ApprenticeshipsCount": "-",
+        "Job": "Lebensmitteltechnologe/-in EFZ",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 20,
+        "CompanyName": "Läderach AG",
+        "Website": "https://laderach.com/eu-de/",
+        "Employeescount": 2500,
+        "ApprenticesCount": "-",
+        "ApprenticeshipsCount": "-",
+        "Job": "Logistiker EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Logistiker/in EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 23,
+        "CompanyName": "Feldmann Bau AG Bilten",
+        "Website": "www.felmann-bau.ch",
+        "Employeescount": 160,
+        "ApprenticesCount": 7,
+        "ApprenticeshipsCount": 4,
+        "Job": "Maurer/in EBA",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 23,
+        "CompanyName": "Feldmann Bau AG Bilten",
+        "Website": "www.felmann-bau.ch",
+        "Employeescount": 160,
+        "ApprenticesCount": 7,
+        "ApprenticeshipsCount": 4,
+        "Job": "Maurer/in EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 5,
+        "CompanyName": "Hefti Schlosserei GmbH",
+        "Website": "www.hefti-schlosserei.ch",
+        "Employeescount": 5,
+        "ApprenticesCount": "-",
+        "ApprenticeshipsCount": 1,
+        "Job": "Metallbauer EBA",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 5,
+        "CompanyName": "Hefti Schlosserei GmbH",
+        "Website": "www.hefti-schlosserei.ch",
+        "Employeescount": 5,
+        "ApprenticesCount": "-",
+        "ApprenticeshipsCount": 1,
+        "Job": "Metallbauer EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 10,
+        "CompanyName": "Mema Metallbau Marti Gmbh",
+        "Website": "www.mema-metallbau.ch",
+        "Employeescount": 20,
+        "ApprenticesCount": 4,
+        "ApprenticeshipsCount": 1,
+        "Job": "Metallbauer/in",
+        "Branche":"Handwerkliche Berufe"
+      },
+      {
+        "id": 24,
+        "CompanyName": "PS Metall AG",
+        "Website": "www.psmetall.ch",
+        "Employeescount": 20,
+        "ApprenticesCount": "-",
+        "ApprenticeshipsCount": 2,
+        "Job": "Metallbauer/in",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 24,
+        "CompanyName": "PS Metall AG",
+        "Website": "www.psmetall.ch",
+        "Employeescount": 20,
+        "ApprenticesCount": "-",
+        "ApprenticeshipsCount": 2,
+        "Job": "Metallbaukondtrukteur/in",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 19,
+        "CompanyName": "Max Schilling AG",
+        "Website": "https://www.schillingag.ch",
+        "Employeescount": 32,
+        "ApprenticesCount": "-",
+        "ApprenticeshipsCount": 2,
+        "Job": "Polymechaniker",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Kunststofftechnologe/in EFZ",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 25,
+        "CompanyName": "Landmaschinen Pfeiffer AG",
+        "Website": "www.pfeiffer-ag.ch",
+        "Employeescount": 11,
+        "ApprenticesCount": 3,
+        "ApprenticeshipsCount": "-",
+        "Job": "Landmaschinenmechaniker",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Polymechaniker/in EFZ",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 19,
+        "CompanyName": "Max Schilling AG",
+        "Website": "https://www.schillingag.ch",
+        "Employeescount": 32,
+        "ApprenticesCount": "-",
+        "ApprenticeshipsCount": 2,
+        "Job": "Produktionsmechaniker",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Produktionsmechaniker/in EFZ",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 3,
+        "CompanyName": "Schreiner Schlittler AG",
+        "Website": "www.schlittler-kuechen.ch",
+        "Employeescount": 15,
+        "ApprenticesCount": 2,
+        "ApprenticeshipsCount": 1,
+        "Job": "Schreiner Fachrichtung Möbel EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 13,
+        "CompanyName": "Seliner Schreinerei AG",
+        "Website": "www.selinerag.ch",
+        "Employeescount": 35,
+        "ApprenticesCount": 5,
+        "ApprenticeshipsCount": "-",
+        "Job": "Schreiner/in EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 22,
+        "CompanyName": "Abart A. GmbH",
+        "Website": "https://www.schreinerei-abart.ch",
+        "Employeescount": 9,
+        "ApprenticesCount": 3,
+        "ApprenticeshipsCount": "-",
+        "Job": "Schreiner/in EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 9,
+        "CompanyName": "fit4school",
+        "Website": "https://www.fit4school.ch/glarus/",
+        "Employeescount": 10,
+        "ApprenticesCount": 10,
+        "ApprenticeshipsCount": 1,
+        "Job": "Tutor:in",
+        "Branche":"Soziale Berufe",
+        "Kanton": "Glarus"
+      }
+    ]
+    
+    
+        const select = document.querySelector("#companySelect");
+        const tbody = document.querySelector("#companiesTable tbody");
+        const searchInput = document.querySelector("#searchInput");
+    
+        // Optionen ins Select-Element einfügen
+        selectData.forEach(item => {
+          const option = document.createElement("option");
+          option.value = item.Branche;
+          option.textContent = item.Branche;
+          select.appendChild(option);
+        });
+    
+        function renderTable(data) {
+          tbody.innerHTML = ""; // Vorherigen Inhalt leeren
+          data.forEach(company => {
+            const row = document.createElement("tr");
+            Object.values(company).forEach(value => {
+              const cell = document.createElement("td");
+              cell.textContent = value !== null ? value : "-";
+              row.appendChild(cell);
+            });
+            tbody.appendChild(row);
+          });
+        }
+    
+        // Euer Code kommt hier hin:
+        
+        function filterData() {
+    
+          const searchTerm = searchInput.value.toLowerCase();
+    
+          const selectedBranche = select.value;
+    
+    
+    
+          const filteredData = tableData.filter(company => {
+    
+          
+    
+            const matchesBranche = selectedBranche ? company.Branche === selectedBranche : true;
+    
+          
+    
+          
+    
+            const matchesSearch = Object.values(company).some(value =>
+    
+              value && value.toString().toLowerCase().includes(searchTerm)
+    
+            );
+    
+          
+    
+            return matchesBranche && matchesSearch;
+    
+          });
+    
+    
+    
+          renderTable(filteredData);
+    
+          }
+    
+    
+    
+          searchInput.addEventListener("input", filterData);
+    
+          select.addEventListener("change", filterData);
+    
+    
+    
+          renderTable(tableData);
+        
+      </script>
+    
+  </body>
+</html>

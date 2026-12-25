@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Suchleiste</title>
+    <style>
+      
+      body {
+        font-family: Georgia, 'Times New Roman', Times, serif, sans-serif;
+        background-color: #f3f3f3;
+        padding: 30px;
+      }
+      .suchbox {
+        display: flex;
+        gap: 10px;
+        background: #fff;
+        padding: 20px;
+        border: 1px solid #ccc;
+        max-width: 2000px !important;
+        border-radius: 25px;
+        margin-top: 10px;
+        height: 100px;
+      }
+      .suchbox label {
+        font-weight: bold;
+        margin-bottom: 5px;
+        display: block;
+        color: #003f55;
+        margin-left: 100px;
+        height: 30px;
+      }
+      .suchbox input[type="text"],
+      .suchbox select {
+        padding: 10px;
+        width: 150px;
+        border: 3px solid #000;
+        border-right: none;
+        /* margin-left: 50px; */
+        border-radius: 25px;
+      }
+      .suchbox .input-group {
+        display: flex;
+        flex-direction: column;
+      }
+      .suchbox button {
+        background-color: #ccc;
+        border: 5px solid rgb(86, 141, 220);
+        color: white;
+        padding: 10px 20px;
+        margin-top: 24px;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+        margin-right: 100px !important;
+        height: 80px;
+      }
+      .suchbox button:hover {
+        background-color: #bbb;
+      }
+      .umkreis{
+        padding: 10px;
+        max-width: 50%;
+        width: 50px;
+        border: 3px solid #000;
+        height: 50px;
+        display: flex;
+        margin-top: 30px;
+        
+      }
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      background-color: #f3f3f3;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: center; /* Ortala */
+      align-items: center;
+      gap: 60px; /* Tüm elemanlar arasında eşit boşluk */
+      padding: 20px 40px;
+      background-color: #f3f3f3ff;
+      z-index: -5;
+      margin-top: -85px;
+    }
+
+    .nav-item {
+      font-size: 18px;
+      color: #5e9f98;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .nav-item.button {
+      background-color: #5e9f98;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 4px;
+    }
+    
+      
+    </style>
+  </head>
+  <body>
+    
+      <img src="logo-gewerbe-glarusnord.gif" alt="" style="display: block;margin-bottom: 10px;">
+      <img src="logo.png" alt="" style="width: 350px;">
+      <div class="navbar">
+        <div class="nav-item button">
+          <i class="fas fa-map-marker-alt"></i>
+          Meine Tour planen
+        </div>
+    
+        <a href="#" class="nav-item">Teilnehmen</a>
+        <a href="#" class="nav-item">Über uns</a>
+        <a href="#" class="nav-item">Historie</a>
+      </div>
+      <div class="suchbox">
+        <div class="input-group">
+          <label for="beruf">Beruf</label>
+          <input type="text" id="searchInput" placeholder="Beruf eingeben" style="margin-left: 40px;" width="250px" height="80px" />
+        </div>
+        <select name="" id="companySelect" style="height: 50px; margin-top: 28px;" >
+          <option value="">Branche</option>
+        </select>
+        <div class="input-group">
+          <label for="ort" style="margin-left: 600px;">Wo</label>
+        <select name="" id="" style="height: 50px; margin-bottom: 20px; margin-left: 550px;" >
+          <option value="">Glarus</option>
+          <option value="">Aargau</option>
+          <option value="">Appenzel Ausserhoden</option>
+          <option value="">Appenzel Innerhoden</option>
+          <option value="">Basel-Land</option>
+          <option value="">Basel-Stadt</option>
+          <option value="">Bern</option>
+          <option value="">Fribourg</option>
+          <option value="">Genève</option>
+          <option value="">Graubünden</option>
+          <option value="">Jura</option>
+          <option value="">Luzern</option>
+          <option value="">Neuchatel</option>
+          <option value="">Nidwalden</option>
+          <option value="">Obwalden</option>
+        </select>
+        </div>
+        <label for="options" style="margin-left: 20px;">Umkreis</label>
+        <select class="umkreis" name="options" style="margin-left: -90px;">
+          <option value="option1">2km</option>
+          <option value="option2">5km</option>
+          <option value="option3">10km</option>
+          <option value="option3">20km</option>
+        </select>
+      </div>
+
+      <div class="container">
+        <img src="Screenshot 2025-04-10 083051.png" alt=""style="z-index: -1000;" width="100%" border-radius="25px">
+        <div class="text-box">
+          <div class="line">Tour de Gwärb - 14. März 2026</div>
+          <div class="line" id="time">09:00 - 13:00 Uhr</div>
+        </div>
+      </div>
+      
+      <style>
+        body {
+          margin: 0;
+          font-family: Arial, sans-serif;
+        }
+    
+        .container {
+          position: relative;
+          width: 100%;
+          height: 250px;
+          background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAB1kAAAFuCAYAAADDOKGNAAEAAElEQVR4nOz9Sawk23bfB//W3jsiMvP0TfX9rXrvku+RlizYkgHLgiR/Bj2xAFH+DMmAxyYgwBNDsEceeKKBzIk8km1ImtiQYEmkSQGUCVmiBMGdCPozSZHv3bbqVl+nbz');
+          background-size: cover;
+          background-position: center;
+        }
+    
+        .text-box {
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+        }
+    
+        .line {
+          background-color: white;
+          padding: 10px 20px;
+          margin-bottom: 5px;
+          font-size: 32px;
+          font-weight: bold;
+          color: #2b2b2b;
+          box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+          white-space: nowrap;
+        }
+        #time{
+          width: min-content;
+        }
+      </style>
+      
+      <div id="map" style="border-radius: 25px; margin-top: 100px;" ></div>
+      
+
+      <!-- prettier-ignore -->
+      <script>(g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})
+          ({key: "AIzaSyBw7re4f4UvORomgx_V6tOpZb9ydG7sf9U", v: "weekly"});
+
+          let map;
+
+  async function initMap() {
+    const { Map } = await google.maps.importLibrary("maps");
+
+    map = new Map(document.getElementById("map"), {
+      center: { lat: 47.042690, lng: 9.067510 },
+      zoom: 8,
+    });
+    const marker = new google.maps.Marker({
+      position: { lat:47.042690, lng: 9.067510},
+      map: map,
+      title: "Glarus"
+    });
+    
+    const contentString =
+      '<div id="content">' +
+      '<div id="siteNotice">' +
+      "</div>" +
+      '<h1 id="firstHeading" class="firstHeading">Uluru</h1>' +
+      '<div id="bodyContent">' +
+      "<p><b>Uluru</b>, also referred to as <b>Ayers Rock</b>, is a large " +
+      "sandstone rock formation in the southern part of the " +
+      "Northern Territory, central Australia. It lies 335&#160;km (208&#160;mi) " +
+      "south west of the nearest large town, Alice Springs; 450&#160;km " +
+      "(280&#160;mi) by road. Kata Tjuta and Uluru are the two major " +
+      "features of the Uluru - Kata Tjuta National Park. Uluru is " +
+      "sacred to the Pitjantjatjara and Yankunytjatjara, the " +
+      "Aboriginal people of the area. It has many springs, waterholes, " +
+      "rock caves and ancient paintings. Uluru is listed as a World " +
+      "Heritage Site.</p>" +
+      '<p>Attribution: Uluru, <a href="https://en.wikipedia.org/w/index.php?title=Uluru&oldid=297882194">' +
+      "https://en.wikipedia.org/w/index.php?title=Uluru</a> " +
+      "(last visited June 22, 2009).</p>" +
+      "</div>" +
+      "</div>";
+    const infowindow = new google.maps.InfoWindow({
+      content: contentString,
+      ariaLabel: "",
+    });
+    marker.addListener("click", () => {
+      infowindow.open({
+        anchor: marker,
+        map,
+      });
+    });
+  }
+
+
+
+  initMap();
+      </script>
+
+      <style>
+          #map {
+          height: 400px;
+          width: 100%;
+          }
+          
+      </style>
+      <h1>Teilnehmende Firmen</h1>
+      <br><br>
+    <div class="container">
+      <table id="companiesTable" style="font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;" >
+        <thead>
+          
+            <th>Id</th>
+            <th>Organisation Id</th>
+            <th>Firmenname</th>
+            <th>Logo Id</th>
+            <th>Beschreibung</th>
+            <th>Website</th>
+            <th>Mitarbeiter</th>
+            <th>Lernende</th>
+            <th>Lehrstellen</th>
+            <th>Beruf</th>
+            <th>Branche</th>
+            <th>Kanton</th>
+          
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+      
+      
+      
+    
+    <style>
+      table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: sans-serif;
+    }
+
+    th, td {
+      border-bottom: 1px solid #ccc;
+      border-right: 1px solid #ccc;
+      padding: 10px;
+      vertical-align: top;
+    }
+
+    th {
+      background-color: #a5a5a5;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    /* Sol kenar çizgileri sadece ortadaki hücrelere */
+    th:not(:first-child),
+    td:not(:first-child) {
+      border-left: 1px solid #ccc;
+    }
+
+    /* Sağ kenar çizgisi son sütundan kaldırıldı */
+    th:last-child,
+    td:last-child {
+      border-right: none;
+    }
+
+    tr:nth-child(even)  {
+      background-color: #f9f9f9;
+    }
+    tr:hover{
+     background-color: #89a6a3;
+    }
+      
+
+      
+  </style>
+
+  <script>
+        
+    
+
+
+        const selectData = [
+          { "Branche": "Soziale Berufe" },
+          { "Branche": "Gesundheitsberufe"},
+          { "Branche": "Technische Berufe" },
+          { "Branche": "Handwerkliche Berufe" },
+          { "Branche": "Gastronomieberufe" },
+          { "Branche": "Kaufmännische Berufe" },
+          { "Branche": "Industrielle Berufe"},
+          { "Branche": "Verkehr / Logistik / Transport"}
+        ];
+    
+        const tableData = [
+      {
+        "id": 14,
+        "OrganiationId": 1,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "LogoDocumentld": 27,
+        "Description": "Die Anfänge von Netstal gehen auf das Jahr 1857 zurück, als die Gründung der \"Maschinenfabrik, Eisen- & Messinggiesserei Ulrich Rietmann & Cie\" in Netstal (Schweiz) stattfand. Im Jahr 1945 verkaufte \"die Netstal\" ihre erste Spritzgiessmaschine und ein paar Jahre später begann der Bau des Werkes in Näfels, wo sich seit 1961 der Hauptsitz befindet. Das Unternehmen expandierte in den folgenden Jahrzehnten kontinuierlich und wurde mit zahlreichen Innovationen zum Technologie- und Leistungsführer im Spritzgiessmaschinenbau.",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Automatiker/in EFZ",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 2,
+        "OrganiationId": 1,
+        "CompanyName": "Gallati Optik & Akustik",
+        "LogoDocumentld": 27,
+        "Description": "Einfach gut Sehen und Verstehen",
+        "Website": "https://www.gallati.com",
+        "Employeescount": 3,
+        "ApprenticesCount": 0,
+        "ApprenticeshipsCount": 0,
+        "Job": "Augenoptiker/in EFZ",
+        "Branche":"Technishce Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 11,
+        "OrganiationId": 2,
+        "CompanyName": "F.Inglin AG",
+        "LogoDocumentld": 64,
+        "Description": "Transportunternehmung seit 1957",
+        "Website": "www.inglin-ag.ch",
+        "Employeescount": 20,
+        "ApprenticesCount": 0,
+        "ApprenticeshipsCount": 1,
+        "Job": "Ausbildung von Strassentransportfachmann/frau EFZ",
+        "Branche":"Verkehr / Logistik / Transport",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "OrganiationId": 1,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "LogoDocumentld": 27,
+        "Description": "Die Anfänge von Netstal gehen auf das Jahr 1857 zurück, als die Gründung der \"Maschinenfabrik, Eisen- & Messinggiesserei Ulrich Rietmann & Cie\" in Netstal (Schweiz) stattfand. Im Jahr 1945 verkaufte \"die Netstal\" ihre erste Spritzgiessmaschine und ein paar Jahre später begann der Bau des Werkes in Näfels, wo sich seit 1961 der Hauptsitz befindet. Das Unternehmen expandierte in den folgenden Jahrzehnten kontinuierlich und wurde mit zahlreichen Innovationen zum Technologie- und Leistungsführer im Spritzgiessmaschinenbau.",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Automobilassist/in",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 21,
+        "OrganiationId": 3,
+        "CompanyName": "Freihof Garage AG",
+        "LogoDocumentld": 50,
+        "Description": "Sehr moderner Garagenbetrieb mit den Marken Renault, Dacia und Mazda. Wir vertreten auch andere Marken unter dem Label le Garage. ",
+        "Website": "www.freihofgarage.ch",
+        "Employeescount": 24,
+        "ApprenticesCount": 6,
+        "ApprenticeshipsCount": 2,
+        "Job": "Automobil-Assistent",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 7,
+        "OrganiationId": 2,
+        "CompanyName": "Garage Tondo AG",
+        "LogoDocumentld": 14,
+        "Description": "NULL",
+        "Website": "https://tondoag.ch/",
+        "Employeescount": 28,
+        "ApprenticesCount": 6,
+        "ApprenticeshipsCount": 5,
+        "Job": "Automobil-Asistent/in EBA",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+    
+      {
+        "id": 16,
+        "OrganiationId": 3,
+        "CompanyName": "Manser GmbH",
+        "LogoDocumentld": 30,
+        "Description": "NULL",
+        "Website": "www.garage-manser.ch",
+        "Employeescount": 2,
+        "ApprenticesCount": 2,
+        "ApprenticeshipsCount": 2,
+        "Job": "Automobile-Aftersales",
+        "Branche":"Kaufmännische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 7,
+        "OrganiationId": 2,
+        "CompanyName": "Garage Tondo AG",
+        "LogoDocumentld": 14,
+        "Description": "NULL",
+        "Website": "https://tondoag.ch/",
+        "Employeescount": 28,
+        "ApprenticesCount": 6,
+        "ApprenticeshipsCount": 5,
+        "Job": "Automobil-Fachmann",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 7,
+        "OrganiationId": 2,
+        "CompanyName": "Garage Tondo AG",
+        "LogoDocumentld": 14,
+        "Description": "NULL",
+        "Website": "https://tondoag.ch/",
+        "Employeescount": 28,
+        "ApprenticesCount": 26,
+        "ApprenticeshipsCount": 5,
+        "Job": "Automobilfachmann/frau",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 21,
+        "OrganiationId": 3,
+        "CompanyName": "Freihof Garage AG",
+        "LogoDocumentld": 50,
+        "Description": "Sehr moderner Garagenbetrieb mit den Marken Renault, Dacia und Mazda. Wir vertreten auch andere Marken unter dem Label le Garage.",
+        "Website": "www.freihofgarage.ch",
+        "Employeescount": 24,
+        "ApprenticesCount": 26,
+        "ApprenticeshipsCount": 2,
+        "Job": "Automonilmechatroniker/in",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 16,
+        "OrganiationId": 3,
+        "CompanyName": "Manser GmbH",
+        "LogoDocumentld": 30,
+        "Description": "Null",
+        "Website": "www.garage-manser.ch",
+        "Employeescount": 2,
+        "ApprenticesCount": 2,
+        "ApprenticeshipsCount": 2,
+        "Job": "Automobil-Fachmann/-frau EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 7,
+        "OrganiationId": 2,
+        "CompanyName": "Garage Tondo AG",
+        "LogoDocumentld": 14,
+        "Description": "Null",
+        "Website": "https://tondoag.ch/",
+        "Employeescount": 28,
+        "ApprenticesCount": 6,
+        "ApprenticeshipsCount": 5,
+        "Job": "Automobil-Mechatroniker",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 21,
+        "OrganiationId": 3,
+        "CompanyName": "Freihof Garage AG",
+        "LogoDocumentld": 50,
+        "Description": "Sehr moderner Garagenbetrieb mit den Marken Renault, Dacia und Mazda. Wir vertreten auch andere Marken unter dem Label le Garage.",
+        "Website": "www.freihofgarage.ch",
+        "Employeescount": 24,
+        "ApprenticesCount": 26,
+        "ApprenticeshipsCount": 2,
+        "Job": "Automobilmachtroniker/in",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 21,
+        "OrganiationId": 3,
+        "CompanyName": "Freihof Garage AG",
+        "LogoDocumentld": 50,
+        "Description": "Sehr moderner Garagenbetrieb mit den Marken Renault, Dacia und Mazda. Wir vertreten auch andere Marken unter dem Label le Garage.",
+        "Website": "www.freihofgarage.ch",
+        "Employeescount": 24,
+        "ApprenticesCount": 26,
+        "ApprenticeshipsCount": 2,
+        "Job": "Automobilfachmann/frau",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 12,
+        "OrganiationId": 1,
+        "CompanyName": "Marty Ingenieure AG",
+        "LogoDocumentld": 23,
+        "Description": "Wir sind ein familiäres, dynamisches und aufgestelltes Team. Unser innovatives Ingenieurbüro mit Standort in Ziegelbrücke und Schwändi bearbeitet vielfältige und anspruchsvolle Projekte im konstruktiven Ingenieurbau, im Tiefbau und Wasserbau sowie im Naturgefahrenmanagement.  In diesen Bereichen planen und zeichnen wir auf den neuesten CAD-Programmen Projekte von Strassen, verschiedenen Werkleitungen (Wasser, Abwasser, Elektrizität, Gas, Fernwärme), Brücken, Stützmauern, Lawinenschutzdämme und -verbauungen, Revitalisierungen von Bächen, Durchlässe, Wanderwege, Steinschlagschutz, Hochwasserschutz und Waldstrassen. Weiter bearbeiten wir auch Verkehrskonzepte (Tempo-30-Zonen) und Liegenschaftsentwässerungen.  Die Ausführung dieser Projekte begleiten wir vor Ort, kontrollieren die korrekte Ausführung und messen die Bauwerke mit modernster Vermessungstechnologie (GPS, Drohne).  Seit Jahren bilden wir erfolgreich Lernende im Bereich Zeichner/-in EFZ Fachrichtung Ingenieurbau aus. Hast du Lust, mehr von uns zu erfahren, besuche uns an der Tour de Gwärb! ",
+        "Website": "www.marty-ing.ch",
+        "Employeescount": 27,
+        "ApprenticesCount": 5,
+        "ApprenticeshipsCount": 1,
+        "Job": "Bauingenieur ETH",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 12,
+        "OrganiationId": 1,
+        "CompanyName": "Marty Ingenieure AG",
+        "LogoDocumentld": 23,
+        "Description": "Wir sind ein familiäres, dynamisches und aufgestelltes Team. Unser innovatives Ingenieurbüro mit Standort in Ziegelbrücke und Schwändi bearbeitet vielfältige und anspruchsvolle Projekte im konstruktiven Ingenieurbau, im Tiefbau und Wasserbau sowie im Naturgefahrenmanagement.  In diesen Bereichen planen und zeichnen wir auf den neuesten CAD-Programmen Projekte von Strassen, verschiedenen Werkleitungen (Wasser, Abwasser, Elektrizität, Gas, Fernwärme), Brücken, Stützmauern, Lawinenschutzdämme und -verbauungen, Revitalisierungen von Bächen, Durchlässe, Wanderwege, Steinschlagschutz, Hochwasserschutz und Waldstrassen. Weiter bearbeiten wir auch Verkehrskonzepte (Tempo-30-Zonen) und Liegenschaftsentwässerungen.  Die Ausführung dieser Projekte begleiten wir vor Ort, kontrollieren die korrekte Ausführung und messen die Bauwerke mit modernster Vermessungstechnologie (GPS, Drohne).  Seit Jahren bilden wir erfolgreich Lernende im Bereich Zeichner/-in EFZ Fachrichtung Ingenieurbau aus. Hast du Lust, mehr von uns zu erfahren, besuche uns an der Tour de Gwärb! ",
+        "Website": "www.marty-ing.ch",
+        "Employeescount": 27,
+        "ApprenticesCount": 5,
+        "ApprenticeshipsCount": 1,
+        "Job": "Bauingenieur:in BSc FH",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 7,
+        "OrganiationId": 2,
+        "CompanyName": "Garge Tondo AG",
+        "LogoDocumentld": 14,
+        "Description": "Null",
+        "Website": "https://tondoag.ch/",
+        "Employeescount": 28,
+        "ApprenticesCount": 6,
+        "ApprenticeshipsCount": 5,
+        "Job": "Carrosseriesoengler",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 20,
+        "OrganiationId": 4,
+        "CompanyName": "Läderach AG",
+        "LogoDocumentld": 54,
+        "Description": "Null",
+        "Website": "https://laderach.com/eu-de/",
+        "Employeescount": 2500,
+        "ApprenticesCount": "-",
+        "ApprenticeshipsCount": "-",
+        "Job": "Confisseur/in EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 7,
+        "OrganiationId": 2,
+        "CompanyName": "Garage Tondo AG",
+        "LogoDocumentld": 14,
+        "Description": "-",
+        "Website": "https://tondoag.ch/",
+        "Employeescount": 28,
+        "ApprenticesCount": 6,
+        "ApprenticeshipsCount": 5,
+        "Job": "Detailhandelsfachmann",
+        "Branche":"Kaufmännishce Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 20,
+        "OrganiationId": 4,
+        "CompanyName": "Läderach AG",
+        "LogoDocumentld": 54,
+        "Description": "-",
+        "Website": "https://laderach.com/eu-de/",
+        "Employeescount": 2500,
+        "ApprenticesCount": "-",
+        "ApprenticeshipsCount": "-",
+        "Job": "Detailhandelsfachmann/-frau EFZ",
+        "Branche":"Kaufmännische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 12,
+        "OrganiationId": 1,
+        "CompanyName": "Marty Ingenieure AG",
+        "LogoDocumentld": 23,
+        "Description": "Wir sind ein familiäres, dynamisches und aufgestelltes Team. Unser innovatives Ingenieurbüro mit Standort in Ziegelbrücke und Schwändi bearbeitet vielfältige und anspruchsvolle Projekte im konstruktiven Ingenieurbau, im Tiefbau und Wasserbau sowie im Naturgefahrenmanagement.  In diesen Bereichen planen und zeichnen wir auf den neuesten CAD-Programmen Projekte von Strassen, verschiedenen Werkleitungen (Wasser, Abwasser, Elektrizität, Gas, Fernwärme), Brücken, Stützmauern, Lawinenschutzdämme und -verbauungen, Revitalisierungen von Bächen, Durchlässe, Wanderwege, Steinschlagschutz, Hochwasserschutz und Waldstrassen. Weiter bearbeiten wir auch Verkehrskonzepte (Tempo-30-Zonen) und Liegenschaftsentwässerungen.  Die Ausführung dieser Projekte begleiten wir vor Ort, kontrollieren die korrekte Ausführung und messen die Bauwerke mit modernster Vermessungstechnologie (GPS, Drohne).  Seit Jahren bilden wir erfolgreich Lernende im Bereich Zeichner/-in EFZ Fachrichtung Ingenieurbau aus. Hast du Lust, mehr von uns zu erfahren, besuche uns an der Tour de Gwärb! ",
+        "Website": "www.marty-ing.ch",
+        "Employeescount": 27,
+        "ApprenticesCount": 5,
+        "ApprenticeshipsCount": 1,
+        "Job": "Fachrichtung Ingenieurbau Techniker:in HF",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 4,
+        "OrganiationId": 1,
+        "CompanyName": "LEUPI BIKE GmbH",
+        "LogoDocumentld": 65,
+        "Description": "Herzlich Willkommen bei LEUPI BIKE in Näfels, Ihrem Bike Spezialisten Ihr Fahrradspezialist in Näfels. Mit den Marken Trek, Bergstrom und Cresta haben wir eine riesige Auswahl und für jedes Segment ein passendes Velo. Reparaturen aller Marken in unserer grosszügigen Werkstatt.",
+        "Website": "https://www.leupibike.ch/",
+        "Employeescount": 4,
+        "ApprenticesCount": 1,
+        "ApprenticeshipsCount": 0,
+        "Job": "Fahrradmechaniker7in EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 8,
+        "OrganiationId": 2,
+        "CompanyName": "H.Grünenfelder AG",
+        "LogoDocumentld": 15,
+        "Description": "Die H. Grünenfelder AG wurde 1912 gegründet und steht seit über einem Jahrhundert für Qualität und Leidenschaft im grünen Bereich. Als Familienunternehmen in der vierten Generation mit Sitz in Ziegelbrücke sind wir fest in der Region verwurzelt und stolz darauf, eine umfassende Palette an Dienstleistungen rund um Gartenbau, Gartencenter und Schwimmbadbau anzubieten.  In unserem Gartencenter erwartet unsere Kundschaft eine grosse Auswahl an Pflanzen, Gartenaccessoires und hochwertigen Produkten für die Pflege und Gestaltung ihrer Grünflächen. Unsere Floristik-Abteilung gestaltet individuelle Blumenarrangements und saisonale Dekorationen für jeden Anlass. Unser Team berät kompetent und bietet individuelle Lösungen – sei es für die Wahl der richtigen Pflanzen oder die perfekte Dekoration für Garten und Heim.  Im Bereich Gartenbau realisieren wir Gartenträume von der Planung bis zur Ausführung. Unser erfahrenes Team gestaltet private sowie gewerbliche Grünflächen und setzt verschiedene Gartenstile fachgerecht um. Dabei legen wir grossen Wert auf nachhaltige und umweltfreundliche Lösungen, die genau auf die Bedürfnisse unserer Kundschaft abgestimmt sind.  Als spezialisierter Anbieter im Schwimmbadbau schaffen wir individuelle Wasserwelten, die höchste Ansprüche an Design und Qualität erfüllen. Wir realisieren Wohlfühlbereiche, die perfekt in das jeweilige Gartenkonzept integriert werden.  Darüber hinaus legen wir grossen Wert auf die Ausbildung der nächsten Generation und bilden engagierte Lehrlinge in den Berufen Gärtner:in und Florist:in aus. Unsere langjährige Erfahrung und unser Fachwissen geben wir gerne weiter, um auch in Zukunft die Qualität und Tradition unserer Dienstleistungen zu sichern.  Die H. Grünenfelder AG steht für Verlässlichkeit, hohe Qualität und enge Kundenbeziehungen, die auf Vertrauen und Professionalität basieren. Wir sind ein zuverlässiger Partner für alles rund um Garten und Schwimmbad – alles aus einer Hand, seit über 100 Jahren.",
+        "Website": "https://garten-gruenenfleder.ch",
+        "Employeescount": 70,
+        "ApprenticesCount": 8,
+        "ApprenticeshipsCount": 3,
+        "Job": "Garten- und Lansschaftsbau",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 8,
+        "OrganiationId": 2,
+        "CompanyName": "H.Grünenfelder AG",
+        "LogoDocumentld": 15,
+        "Description": "Die H. Grünenfelder AG wurde 1912 gegründet und steht seit über einem Jahrhundert für Qualität und Leidenschaft im grünen Bereich. Als Familienunternehmen in der vierten Generation mit Sitz in Ziegelbrücke sind wir fest in der Region verwurzelt und stolz darauf, eine umfassende Palette an Dienstleistungen rund um Gartenbau, Gartencenter und Schwimmbadbau anzubieten.  In unserem Gartencenter erwartet unsere Kundschaft eine grosse Auswahl an Pflanzen, Gartenaccessoires und hochwertigen Produkten für die Pflege und Gestaltung ihrer Grünflächen. Unsere Floristik-Abteilung gestaltet individuelle Blumenarrangements und saisonale Dekorationen für jeden Anlass. Unser Team berät kompetent und bietet individuelle Lösungen – sei es für die Wahl der richtigen Pflanzen oder die perfekte Dekoration für Garten und Heim.  Im Bereich Gartenbau realisieren wir Gartenträume von der Planung bis zur Ausführung. Unser erfahrenes Team gestaltet private sowie gewerbliche Grünflächen und setzt verschiedene Gartenstile fachgerecht um. Dabei legen wir grossen Wert auf nachhaltige und umweltfreundliche Lösungen, die genau auf die Bedürfnisse unserer Kundschaft abgestimmt sind.  Als spezialisierter Anbieter im Schwimmbadbau schaffen wir individuelle Wasserwelten, die höchste Ansprüche an Design und Qualität erfüllen. Wir realisieren Wohlfühlbereiche, die perfekt in das jeweilige Gartenkonzept integriert werden.  Darüber hinaus legen wir grossen Wert auf die Ausbildung der nächsten Generation und bilden engagierte Lehrlinge in den Berufen Gärtner:in und Florist:in aus. Unsere langjährige Erfahrung und unser Fachwissen geben wir gerne weiter, um auch in Zukunft die Qualität und Tradition unserer Dienstleistungen zu sichern.  Die H. Grünenfelder AG steht für Verlässlichkeit, hohe Qualität und enge Kundenbeziehungen, die auf Vertrauen und Professionalität basieren. Wir sind ein zuverlässiger Partner für alles rund um Garten und Schwimmbad – alles aus einer Hand, seit über 100 Jahren.",
+        "Website": "https://garten-gruenenfleder.ch",
+        "Employeescount": 70,
+        "ApprenticesCount": 8,
+        "ApprenticeshipsCount": 3,
+        "Job": "Garten- und Lansschaftsbau Gärtner EBA",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 8,
+        "OrganiationId": 2,
+        "CompanyName": "H.Grünenfelder AG",
+        "LogoDocumentld": 15,
+        "Description": "Die H. Grünenfelder AG wurde 1912 gegründet und steht seit über einem Jahrhundert für Qualität und Leidenschaft im grünen Bereich. Als Familienunternehmen in der vierten Generation mit Sitz in Ziegelbrücke sind wir fest in der Region verwurzelt und stolz darauf, eine umfassende Palette an Dienstleistungen rund um Gartenbau, Gartencenter und Schwimmbadbau anzubieten.  In unserem Gartencenter erwartet unsere Kundschaft eine grosse Auswahl an Pflanzen, Gartenaccessoires und hochwertigen Produkten für die Pflege und Gestaltung ihrer Grünflächen. Unsere Floristik-Abteilung gestaltet individuelle Blumenarrangements und saisonale Dekorationen für jeden Anlass. Unser Team berät kompetent und bietet individuelle Lösungen – sei es für die Wahl der richtigen Pflanzen oder die perfekte Dekoration für Garten und Heim.  Im Bereich Gartenbau realisieren wir Gartenträume von der Planung bis zur Ausführung. Unser erfahrenes Team gestaltet private sowie gewerbliche Grünflächen und setzt verschiedene Gartenstile fachgerecht um. Dabei legen wir grossen Wert auf nachhaltige und umweltfreundliche Lösungen, die genau auf die Bedürfnisse unserer Kundschaft abgestimmt sind.  Als spezialisierter Anbieter im Schwimmbadbau schaffen wir individuelle Wasserwelten, die höchste Ansprüche an Design und Qualität erfüllen. Wir realisieren Wohlfühlbereiche, die perfekt in das jeweilige Gartenkonzept integriert werden.  Darüber hinaus legen wir grossen Wert auf die Ausbildung der nächsten Generation und bilden engagierte Lehrlinge in den Berufen Gärtner:in und Florist:in aus. Unsere langjährige Erfahrung und unser Fachwissen geben wir gerne weiter, um auch in Zukunft die Qualität und Tradition unserer Dienstleistungen zu sichern.  Die H. Grünenfelder AG steht für Verlässlichkeit, hohe Qualität und enge Kundenbeziehungen, die auf Vertrauen und Professionalität basieren. Wir sind ein zuverlässiger Partner für alles rund um Garten und Schwimmbad – alles aus einer Hand, seit über 100 Jahren.",
+        "Website": "https://garten-gruenenfleder.ch",
+        "Employeescount": 70,
+        "ApprenticesCount": 8,
+        "ApprenticeshipsCount": 3,
+        "Job": "Garten EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 17,
+        "OrganiationId": 1,
+        "CompanyName": "SWISS WERBETECHNIK Gmb",
+        "LogoDocumentld": 34,
+        "Description": "SWISS WERBETECHNIK GmbH, ein Unternehmen aus Näfels im Schweizer Kanton Glarus, hilft kleinen und grossen Unternehmen dabei, professionelle, zeitgemässe und kundenspezifische Marketingmassnahmen zu gestalten. Mit unseren Dienstleistungen und unserem Sortiment an Produkten bieten wir Ihnen alles, für Ihren professionellen und erfolgreichen Auftritt.  Seit der Gründung 2015 sind wir für unsere Beschriftungen in der Schweiz bekannt. Wir haben seither tausende Autos und Gebäude beschriftet. Heute bietet SWISS WERBETECHNIK GmbH nicht nur Beschriftungen an, sondern viel mehr: eine breite Palette an Drucksachen, Baureklamen, Messesystemen, Bannern, Blachen, Leuchtreklamen, Werbeartikel und Fahnen. Durch viel praktische Erfahrung und unsere Expertise unterstützen wir Firmen und Privatkunden bei der Erstellung diverser Werbemittel.",
+        "Website": "swiss-werbetechnik.ch",
+        "Employeescount": 5,
+        "ApprenticesCount": 1,
+        "ApprenticeshipsCount": 0,
+        "Job": "Gestalter/in Werbetechnik EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 18,
+        "OrganiationId": 1,
+        "CompanyName": "Logo Reklamen AG",
+        "LogoDocumentld": 35,
+        "Description": "-",
+        "Website": "logo-mollis.ch",
+        "Employeescount": 4,
+        "ApprenticesCount": 0,
+        "ApprenticeshipsCount": 0,
+        "Job": "Gestalter/in Werbetecnik EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "OrganiationId": 1,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "LogoDocumentld": 27,
+        "Description": "Die Anfänge von Netstal gehen auf das Jahr 1857 zurück, als die Gründung der \"Maschinenfabrik, Eisen- & Messinggiesserei Ulrich Rietmann & Cie\" in Netstal (Schweiz) stattfand. Im Jahr 1945 verkaufte \"die Netstal\" ihre erste Spritzgiessmaschine und ein paar Jahre später begann der Bau des Werkes in Näfels, wo sich seit 1961 der Hauptsitz befindet. Das Unternehmen expandierte in den folgenden Jahrzehnten kontinuierlich und wurde mit zahlreichen Innovationen zum Technologie- und Leistungsführer im Spritzgiessmaschinenbau.",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "ICT_Fachfrau/-mann EFZ",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "OrganiationId": 1,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "LogoDocumentld": 27,
+        "Description": "Die Anfänge von Netstal gehen auf das Jahr 1857 zurück, als die Gründung der \"Maschinenfabrik, Eisen- & Messinggiesserei Ulrich Rietmann & Cie\" in Netstal (Schweiz) stattfand. Im Jahr 1945 verkaufte \"die Netstal\" ihre erste Spritzgiessmaschine und ein paar Jahre später begann der Bau des Werkes in Näfels, wo sich seit 1961 der Hauptsitz befindet. Das Unternehmen expandierte in den folgenden Jahrzehnten kontinuierlich und wurde mit zahlreichen Innovationen zum Technologie- und Leistungsführer im Spritzgiessmaschinenbau.",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Informatiker/in-Fachrichtung Applikationsentwicklung EFZ",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "OrganiationId": 1,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "LogoDocumentld": 27,
+        "Description": "Die Anfänge von Netstal gehen auf das Jahr 1857 zurück, als die Gründung der \"Maschinenfabrik, Eisen- & Messinggiesserei Ulrich Rietmann & Cie\" in Netstal (Schweiz) stattfand. Im Jahr 1945 verkaufte \"die Netstal\" ihre erste Spritzgiessmaschine und ein paar Jahre später begann der Bau des Werkes in Näfels, wo sich seit 1961 der Hauptsitz befindet. Das Unternehmen expandierte in den folgenden Jahrzehnten kontinuierlich und wurde mit zahlreichen Innovationen zum Technologie- und Leistungsführer im Spritzgiessmaschinenbau.",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Informaitker/in-Fachrichtung Plattformentwicklung EFZ",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 1,
+        "OrganiationId": 1,
+        "CompanyName": "gl it gmbh",
+        "LogoDocumentld": 13,
+        "Description": "glit programmier Webseites, Software und Integrationslösungen.",
+        "Website": "https://www.gl-it.ch",
+        "Employeescount": 11,
+        "ApprenticesCount": 3,
+        "ApprenticeshipsCount": 0,
+        "Job": "Informatiker/in EFZ Applikationsentwicklung",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "OrganiationId": 1,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "LogoDocumentld": 27,
+        "Description": "Die Anfänge von Netstal gehen auf das Jahr 1857 zurück, als die Gründung der \"Maschinenfabrik, Eisen- & Messinggiesserei Ulrich Rietmann & Cie\" in Netstal (Schweiz) stattfand. Im Jahr 1945 verkaufte \"die Netstal\" ihre erste Spritzgiessmaschine und ein paar Jahre später begann der Bau des Werkes in Näfels, wo sich seit 1961 der Hauptsitz befindet. Das Unternehmen expandierte in den folgenden Jahrzehnten kontinuierlich und wurde mit zahlreichen Innovationen zum Technologie- und Leistungsführer im Spritzgiessmaschinenbau.",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Kauffrau/-mann EFZ",
+        "Branche":"Kaufmännishce Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 6,
+        "OrganiationId": 2,
+        "CompanyName": "SKS Rehab AG",
+        "LogoDocumentld": "-",
+        "Description": "Seit 1965 entwickeln und bauen wir Elektrorollstühle. Mit technischem Fachwissen, viel Erfahrung und Liebe zum Detail. Denn die Entscheidung für den richtigen Elektrorollstuhl ist für einen selbstbestimmten Alltag massgebend.",
+        "Website": "www.sks-rehab.com",
+        "Employeescount": 45,
+        "ApprenticesCount": 2,
+        "ApprenticeshipsCount": 0,
+        "Job": "Kaufmann/-frau EFZ",
+        "Branche":"Kaufmännische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 15,
+        "OrganiationId": 5,
+        "CompanyName": "Sportzentrum Kerenzerberg",
+        "LogoDocumentld": "-",
+        "Description": "Der Zürcher Kantonalverband für Sport ist Dienstleister und Interessenvertreter von 65 kantonalen Sportverbänden, 2'300 Sportvereinen und 352'000 Sportlerinnen und Sportlern. Er führt das kantonale Sportzentrum Kerenzerberg und das Hotel des Sportzentrums in Filzbach.",
+        "Website": "www.szk.com",
+        "Employeescount": 60,
+        "ApprenticesCount": 5,
+        "ApprenticeshipsCount": 2,
+        "Job": "Koch/Köchin",
+        "Branche":"Gastronomieberufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "OrganiationId": 1,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "LogoDocumentld": 27,
+        "Description": "Die Anfänge von Netstal gehen auf das Jahr 1857 zurück, als die Gründung der \"Maschinenfabrik, Eisen- & Messinggiesserei Ulrich Rietmann & Cie\" in Netstal (Schweiz) stattfand. Im Jahr 1945 verkaufte \"die Netstal\" ihre erste Spritzgiessmaschine und ein paar Jahre später begann der Bau des Werkes in Näfels, wo sich seit 1961 der Hauptsitz befindet. Das Unternehmen expandierte in den folgenden Jahrzehnten kontinuierlich und wurde mit zahlreichen Innovationen zum Technologie- und Leistungsführer im Spritzgiessmaschinenbau.",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Konstrukteur/in EFZ",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "OrganiationId": 1,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "LogoDocumentld": 27,
+        "Description": "Die Anfänge von Netstal gehen auf das Jahr 1857 zurück, als die Gründung der \"Maschinenfabrik, Eisen- & Messinggiesserei Ulrich Rietmann & Cie\" in Netstal (Schweiz) stattfand. Im Jahr 1945 verkaufte \"die Netstal\" ihre erste Spritzgiessmaschine und ein paar Jahre später begann der Bau des Werkes in Näfels, wo sich seit 1961 der Hauptsitz befindet. Das Unternehmen expandierte in den folgenden Jahrzehnten kontinuierlich und wurde mit zahlreichen Innovationen zum Technologie- und Leistungsführer im Spritzgiessmaschinenbau.",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Kunststofftechnologe/in EFZ",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 25,
+        "OrganiationId": 1,
+        "CompanyName": "Landmaschinen Pfeiffer AG",
+        "LogoDocumentld": 63,
+        "Description": "Fachbetrieb für Land-Baumaschinen udn Motorgeräte",
+        "Website": "www.pfeiffer-ag.ch",
+        "Employeescount": 11,
+        "ApprenticesCount": 3,
+        "ApprenticeshipsCount": 0,
+        "Job": "Landmaschinenmechaniker",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 20,
+        "OrganiationId": 4,
+        "CompanyName": "Läderach AG",
+        "LogoDocumentld": 54,
+        "Description": "-",
+        "Website": "https://laderach.com/eu-de/",
+        "Employeescount": 2500,
+        "ApprenticesCount": "-",
+        "ApprenticeshipsCount": "-",
+        "Job": "Lebensmitteltechnologe/-in EFZ",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 20,
+        "OrganiationId": 4,
+        "CompanyName": "Läderach AG",
+        "LogoDocumentld": 54,
+        "Description": "-",
+        "Website": "https://laderach.com/eu-de/",
+        "Employeescount": 2500,
+        "ApprenticesCount": "-",
+        "ApprenticeshipsCount": "-",
+        "Job": "Logistiker EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "OrganiationId": 1,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "LogoDocumentld": 27,
+        "Description": "Die Anfänge von Netstal gehen auf das Jahr 1857 zurück, als die Gründung der \"Maschinenfabrik, Eisen- & Messinggiesserei Ulrich Rietmann & Cie\" in Netstal (Schweiz) stattfand. Im Jahr 1945 verkaufte \"die Netstal\" ihre erste Spritzgiessmaschine und ein paar Jahre später begann der Bau des Werkes in Näfels, wo sich seit 1961 der Hauptsitz befindet. Das Unternehmen expandierte in den folgenden Jahrzehnten kontinuierlich und wurde mit zahlreichen Innovationen zum Technologie- und Leistungsführer im Spritzgiessmaschinenbau.",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Logistiker/in EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 23,
+        "OrganiationId": 2,
+        "CompanyName": "Feldmann Bau AG Bilten",
+        "LogoDocumentld": 59,
+        "Description": "Stark und innovativ seit 1960 für Sie am Bau. Wir sind Baumeister seit über einem halben Jahrhuhdert. Bauen ist unsere Leidenschaft und jedes Projekt hat seine ganz spezielle Eigenheit.Kontinuität, wirtschaftliche Unabhängigkeit und Verlässlichkeit zeichnen uns aus.",
+        "Website": "www.felmann-bau.ch",
+        "Employeescount": 160,
+        "ApprenticesCount": 7,
+        "ApprenticeshipsCount": 4,
+        "Job": "Maurer/in EBA",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 23,
+        "OrganiationId": 2,
+        "CompanyName": "Feldmann Bau AG Bilten",
+        "LogoDocumentld": 59,
+        "Description": "Stark und innovativ seit 1960 für Sie am Bau. Wir sind Baumeister seit über einem halben Jahrhuhdert. Bauen ist unsere Leidenschaft und jedes Projekt hat seine ganz spezielle Eigenheit.Kontinuität, wirtschaftliche Unabhängigkeit und Verlässlichkeit zeichnen uns aus.",
+        "Website": "www.felmann-bau.ch",
+        "Employeescount": 160,
+        "ApprenticesCount": 7,
+        "ApprenticeshipsCount": 4,
+        "Job": "Maurer/in EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 5,
+        "OrganiationId": 1,
+        "CompanyName": "Hefti Schlosserei GmbH",
+        "LogoDocumentld": 24,
+        "Description": "Aus Metall, Stahl, Aluminium und Glas bauen wir massgeschneiderte Geländer, Treppen und Handläufe, Balkone und Verglasungen, Überdachungen und Fassaden sowie Türen und Garagentore.",
+        "Website": "www.hefti-schlosserei.ch",
+        "Employeescount": 5,
+        "ApprenticesCount": 0,
+        "ApprenticeshipsCount": 1,
+        "Job": "Metallbauer EBA",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 5,
+        "OrganiationId": 1,
+        "CompanyName": "Hefti Schlosserei GmbH",
+        "LogoDocumentld": 24,
+        "Description": "Aus Metall, Stahl, Aluminium und Glas bauen wir massgeschneiderte Geländer, Treppen und Handläufe, Balkone und Verglasungen, Überdachungen und Fassaden sowie Türen und Garagentore.",
+        "Website": "www.hefti-schlosserei.ch",
+        "Employeescount": 5,
+        "ApprenticesCount": 0,
+        "ApprenticeshipsCount": 1,
+        "Job": "Metallbauer EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 10,
+        "OrganiationId": 2,
+        "CompanyName": "Mema Metallbau Marti Gmbh",
+        "LogoDocumentld": 0,
+        "Description": "-",
+        "Website": "www.mema-metallbau.ch",
+        "Employeescount": 20,
+        "ApprenticesCount": 4,
+        "ApprenticeshipsCount": 1,
+        "Job": "Metallbauer/in",
+        "Branche":"Handwerkliche Berufe"
+      },
+      {
+        "id": 24,
+        "OrganiationId": 2,
+        "CompanyName": "PS Metall AG",
+        "LogoDocumentld": 62,
+        "Description": "Herstellung und Montage von Konstruktionen aus Metall & Glas",
+        "Website": "www.psmetall.ch",
+        "Employeescount": 20,
+        "ApprenticesCount": 0,
+        "ApprenticeshipsCount": 2,
+        "Job": "Metallbauer/in",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 24,
+        "OrganiationId": 2,
+        "CompanyName": "PS Metall AG",
+        "LogoDocumentld": 62,
+        "Description": "Herstellung und Montage von Konstruktionen aus Metall & Glas",
+        "Website": "www.psmetall.ch",
+        "Employeescount": 20,
+        "ApprenticesCount": 0,
+        "ApprenticeshipsCount": 2,
+        "Job": "Metallbaukondtrukteur/in",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 19,
+        "OrganiationId": 4,
+        "CompanyName": "Max Schilling AG",
+        "LogoDocumentld": 39,
+        "Description": "Unsere Kernkompetenz liegt in der Fertigung von Präzisionsteilen. Mit unserem modernen Maschinenpark stellen wir Dreh- und Frästeile in höchster Qualität her. Wir beliefern Firmen in der ganzen Schweiz sowie ins Ausland. Unsere Kunden sind Machinenbauer in der Industrie.",
+        "Website": "https://www.schillingag.ch",
+        "Employeescount": 32,
+        "ApprenticesCount": 0,
+        "ApprenticeshipsCount": 2,
+        "Job": "Polymechaniker",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "OrganiationId": 1,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "LogoDocumentld": 27,
+        "Description": "Die Anfänge von Netstal gehen auf das Jahr 1857 zurück, als die Gründung der \"Maschinenfabrik, Eisen- & Messinggiesserei Ulrich Rietmann & Cie\" in Netstal (Schweiz) stattfand. Im Jahr 1945 verkaufte \"die Netstal\" ihre erste Spritzgiessmaschine und ein paar Jahre später begann der Bau des Werkes in Näfels, wo sich seit 1961 der Hauptsitz befindet. Das Unternehmen expandierte in den folgenden Jahrzehnten kontinuierlich und wurde mit zahlreichen Innovationen zum Technologie- und Leistungsführer im Spritzgiessmaschinenbau.",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Kunststofftechnologe/in EFZ",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 25,
+        "OrganiationId": 1,
+        "CompanyName": "Landmaschinen Pfeiffer AG",
+        "LogoDocumentld": 63,
+        "Description": "Fachbetrieb für Land-Baumaschinen udn Motorgeräte",
+        "Website": "www.pfeiffer-ag.ch",
+        "Employeescount": 11,
+        "ApprenticesCount": 3,
+        "ApprenticeshipsCount": 0,
+        "Job": "Landmaschinenmechaniker",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "OrganiationId": 1,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "LogoDocumentld": 27,
+        "Description": "Die Anfänge von Netstal gehen auf das Jahr 1857 zurück, als die Gründung der \"Maschinenfabrik, Eisen- & Messinggiesserei Ulrich Rietmann & Cie\" in Netstal (Schweiz) stattfand. Im Jahr 1945 verkaufte \"die Netstal\" ihre erste Spritzgiessmaschine und ein paar Jahre später begann der Bau des Werkes in Näfels, wo sich seit 1961 der Hauptsitz befindet. Das Unternehmen expandierte in den folgenden Jahrzehnten kontinuierlich und wurde mit zahlreichen Innovationen zum Technologie- und Leistungsführer im Spritzgiessmaschinenbau.",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Polymechaniker/in EFZ",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 19,
+        "OrganiationId": 4,
+        "CompanyName": "Max Schilling AG",
+        "LogoDocumentld": 39,
+        "Description": "Unsere Kernkompetenz liegt in der Fertigung von Präzisionsteilen. Mit unserem modernen Maschinenpark stellen wir Dreh- und Frästeile in höchster Qualität her. Wir beliefern Firmen in der ganzen Schweiz sowie ins Ausland. Unsere Kunden sind Machinenbauer in der Industrie.",
+        "Website": "https://www.schillingag.ch",
+        "Employeescount": 32,
+        "ApprenticesCount": 0,
+        "ApprenticeshipsCount": 2,
+        "Job": "Produktionsmechaniker",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 14,
+        "OrganiationId": 1,
+        "CompanyName": "NETSTAL Maschinen AG",
+        "LogoDocumentld": 27,
+        "Description": "Die Anfänge von Netstal gehen auf das Jahr 1857 zurück, als die Gründung der \"Maschinenfabrik, Eisen- & Messinggiesserei Ulrich Rietmann & Cie\" in Netstal (Schweiz) stattfand. Im Jahr 1945 verkaufte \"die Netstal\" ihre erste Spritzgiessmaschine und ein paar Jahre später begann der Bau des Werkes in Näfels, wo sich seit 1961 der Hauptsitz befindet. Das Unternehmen expandierte in den folgenden Jahrzehnten kontinuierlich und wurde mit zahlreichen Innovationen zum Technologie- und Leistungsführer im Spritzgiessmaschinenbau.",
+        "Website": "https://www.netstal.com",
+        "Employeescount": 400,
+        "ApprenticesCount": 33,
+        "ApprenticeshipsCount": 12,
+        "Job": "Produktionsmechaniker/in EFZ",
+        "Branche":"Technische Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 3,
+        "OrganiationId": 1,
+        "CompanyName": "Schreiner Schlittler AG",
+        "LogoDocumentld": 8,
+        "Description": "Seit 1921 ist unsere Dorfschreinerei im Dorfkern von Niederurnen angesiedelt. 3 Generationen Schlittler waren und sind bis heute dem Schreinerhandwerk mit hohem Qualitätsbewusstsein verpflichtet und führen fast alles Erdenkliche aus Holz und zahlreichen anderen Materialien aus. Seit 30 Jahren hat sich die schreiner schlittler ag auf den Küchenbau spezialisiert und ist in der Region zu einer wichtigen Adresse für hochwertige und moderne Küchen geworden. Jahrelange Erfahrung, Kompetenz, Kreativität und motivierte Facharbeiter machen uns auch zum bewährten Partner für sämtliche Schreinerarbeiten sowie Renovationen. Egal ob Grossauftrag oder Einzelanfertigung, wir pflegen das Detail und suchen für Sie die beste Lösung.",
+        "Website": "www.schlittler-kuechen.ch",
+        "Employeescount": 15,
+        "ApprenticesCount": 2,
+        "ApprenticeshipsCount": 1,
+        "Job": "Schreiner Fachrichtung Möbel EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 13,
+        "OrganiationId": 2,
+        "CompanyName": "Seliner Schreinerei AG",
+        "LogoDocumentld": 0,
+        "Description": "-",
+        "Website": "www.selinerag.ch",
+        "Employeescount": 35,
+        "ApprenticesCount": 5,
+        "ApprenticeshipsCount": 0,
+        "Job": "Schreiner/in EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 22,
+        "OrganiationId": 2,
+        "CompanyName": "Abart A. GmbH",
+        "LogoDocumentld": 58,
+        "Description": "Wir sind eine klassische Schreinerei in Glarus Süd. Wir produzieren und montieren folgenden Arbeitsgattungen Küchen, Badmöbel, Einbauschränke, Innen- und Aussentüren, Fenster, Parkettböden. Wir sind Profis für Stauraumlösungen und produzieren gerne mit Altholz. Das Erstellen von einfachen bis komplexen Konzepten für den Innenausbau ist unser tägliches Brot. Die Umsetzung erfolgt dann mit auserlesenen Handwerkern aus der Region. Das Handwerk hat bei uns einen sehr grossen Stellenwert und wir sind stolz, dass wir unsere Schreinerarbeiten und Möbel noch in Mitlödi produzieren können.",
+        "Website": "https://www.schreinerei-abart.ch",
+        "Employeescount": 9,
+        "ApprenticesCount": 3,
+        "ApprenticeshipsCount": 0,
+        "Job": "Schreiner/in EFZ",
+        "Branche":"Handwerkliche Berufe",
+        "Kanton": "Glarus"
+      },
+      {
+        "id": 9,
+        "OrganiationId": 2,
+        "CompanyName": "fit4school",
+        "LogoDocumentld": 16,
+        "Description": "Erfolg in der Schule. Fit für die Zukunft. Im fit4school Lern- und Coachingcentern direkt am Rathausplatz unterstützen wir Kinder und Jugendliche beim Aufbau ihrer Selbstlernkompetenz, mit punktuellem Nachhilfeunterricht und bei der Prüfungsvorbereitung auf allen Bildungsstufen.",
+        "Website": "https://www.fit4school.ch/glarus/",
+        "Employeescount": 10,
+        "ApprenticesCount": 10,
+        "ApprenticeshipsCount": 1,
+        "Job": "Tutor:in",
+        "Branche":"Soziale Berufe",
+        "Kanton": "Glarus"
+      }
+    ]
+    
+    
+        const select = document.querySelector("#companySelect");
+        const tbody = document.querySelector("#companiesTable tbody");
+        const searchInput = document.querySelector("#searchInput");
+    
+        // Optionen ins Select-Element einfügen
+        selectData.forEach(item => {
+          const option = document.createElement("option");
+          option.value = item.Branche;
+          option.textContent = item.Branche;
+          select.appendChild(option);
+        });
+    
+        function renderTable(data) {
+          tbody.innerHTML = ""; // Vorherigen Inhalt leeren
+          data.forEach(company => {
+            const row = document.createElement("tr");
+            Object.values(company).forEach(value => {
+              const cell = document.createElement("td");
+              cell.textContent = value !== null ? value : "-";
+              row.appendChild(cell);
+            });
+            tbody.appendChild(row);
+          });
+        }
+    
+        // Euer Code kommt hier hin:
+        
+        function filterData() {
+    
+          const searchTerm = searchInput.value.toLowerCase();
+    
+          const selectedBranche = select.value;
+    
+    
+    
+          const filteredData = tableData.filter(company => {
+    
+          
+    
+            const matchesBranche = selectedBranche ? company.Branche === selectedBranche : true;
+    
+          
+    
+          
+    
+            const matchesSearch = Object.values(company).some(value =>
+    
+              value && value.toString().toLowerCase().includes(searchTerm)
+    
+            );
+    
+          
+    
+            return matchesBranche && matchesSearch;
+    
+          });
+    
+    
+    
+          renderTable(filteredData);
+    
+          }
+    
+    
+    
+          searchInput.addEventListener("input", filterData);
+    
+          select.addEventListener("change", filterData);
+    
+    
+    
+          renderTable(tableData);
+        
+      </script>
+    
+  </body>
+</html>
